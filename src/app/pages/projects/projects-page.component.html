@@ -1,0 +1,38 @@
+<div class="projects-page">
+  <header class="project-header">
+    <h2>{{ selectedProject.name }}</h2>
+    <p>Выбрано элементов: <strong>{{ selectedItemsCount }}</strong></p>
+    <p>Сумма значений: <strong>{{ selectedItemsValueSum }}</strong></p>
+    <a routerLink="/">← Вернуться на главную</a>
+  </header>
+
+  <div class="layout">
+    <aside class="projects-menu">
+      <h3>Проекты</h3>
+      <ul>
+        <li *ngFor="let project of projects">
+          <button
+            type="button"
+            (click)="selectProject(project)"
+            [class.active]="selectedProject.id === project.id"
+          >
+            {{ project.name }}
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="project-content">
+      <h3>Содержимое проекта</h3>
+      <ul>
+        <li *ngFor="let item of selectedProject.items" class="item-row">
+          <label>
+            <input type="checkbox" [(ngModel)]="item.selected" />
+            {{ item.label }}
+          </label>
+          <span class="item-value">{{ item.value }}</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+</div>
